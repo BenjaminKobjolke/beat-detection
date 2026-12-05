@@ -1,0 +1,40 @@
+[project]
+name = "beat-detection"
+version = "0.1.0"
+description = "Find beats, bars, tempo and bar energy in a music file; write them as JSON."
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+dependencies = ["numpy>=1.26"]
+
+[project.optional-dependencies]
+madmom = ["madmom @ git+https://github.com/CPJKU/madmom@27f032e8947204902c675e5e341a3faf5dc86dae"]
+beat-this = ["beat-this>=1.1.0", "soundfile>=0.14.0"]
+
+[project.scripts]
+beat-detect = "beat_detection.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=9.2.0", "ruff>=0.17.6", "mypy>=2.4.1"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/beat_detection"]
+
+[tool.ruff]
+line-length = 100
+# ruff format also rewrites Python blocks inside Markdown, which mangles the managed CODING_RULES.md.
+extend-exclude = ["*.md"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
