@@ -16,4 +16,5 @@ tmp/commit_msg.tmp
 HANDOFF.md
 PLAN.md
 code_analysis_results/
+tools/analyze_code_config.bat
 .reasonix/
