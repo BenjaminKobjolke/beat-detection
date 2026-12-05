@@ -58,7 +58,8 @@ def analysis(request: pytest.FixtureRequest, tmp_path_factory: pytest.TempPathFa
 def test_tempo_and_beats(analysis: dict) -> None:
     truth = _truth_beats()
     beat_times = [b["time"] for b in analysis["beats"]]
-    # A tracker may carry the pulse one beat into the silence at either end; there is no truth there.
+    # A tracker may carry the pulse one beat into the silence at either end;
+    # there is no truth there.
     inside = [t for t in beat_times if truth[0] - TOLERANCE <= t <= truth[-1] + TOLERANCE]
     assert abs(analysis["bpm"] - BPM) <= 1
     assert np.all(_nearest_distance(inside, truth) <= TOLERANCE)
