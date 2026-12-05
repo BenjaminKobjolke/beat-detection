@@ -34,3 +34,32 @@ they are intentionally referenced, not imported.
 # graphify
 
 This project's code directory is `src/`. Build and refresh the graph scoped to `src/` only (`tools/graphify_update.bat`).
+
+## Post-Implementation Code Analysis
+
+After **any** of the following events, you MUST run the changed-file analyzer and fix every reported issue before considering the work complete:
+
+- A new feature has been implemented
+- A plan from `claude-plans/` has been finished
+- A bug has been fixed
+
+### How to run
+
+```bash
+powershell -Command "cd 'D:\GIT\BenjaminKobjolke\beat-detection'; cmd /c '.\tools\analyze_changed_and_new_files.bat'"
+```
+
+This invokes cli-code-analyzer with `--only-changed`, so it reports only on files new or modified vs git `HEAD` (including untracked, excluding deletes).
+
+This invokes cli-code-analyzer with `--only-changed`, so it reports only on files new or modified vs git `HEAD` (including untracked, excluding deletes).
+
+### When to run the full analyzer instead
+
+Run `tools/analyze_code.bat` (whole tree) instead of the changed-files bat for an explicit audit request (`/analyze:run-and-fix`), exception maintenance (`/analyze:improve-exceptions`), before a release or merge, after refactors that touch shared code, or when the working tree is clean vs `HEAD` (a changed-files run would report nothing and silently look clean).
+
+### Workflow
+
+1. Run the bat above.
+2. Read the reports under `code_analysis_results/`. Reports are per-rule CSV files (for example `ruff_analyze.csv`, `line_count_report.csv`, or `duplicate_code.csv`); there is no Markdown report, and a missing CSV means that rule found nothing. If the folder contains only `_violations_cache.db` (no `.csv` or `.txt` files), the run was clean.
+3. Fix every error and warning that applies to your changes.
+4. Re-run until clean. The result cache self-invalidates when source files change (mtime and file-set check).
